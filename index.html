@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111714">
+  <title>Chess Club — Play with friends</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Chess Club home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>chess<span class="brand-light">club</span></span>
+      </a>
+      <span class="connection"><i class="connection-dot"></i><span id="connection-text">Ready to play</span></span>
+    </header>
+
+    <section class="lobby" id="lobby">
+      <div class="lobby-copy">
+        <p class="eyebrow">YOUR TABLE IS WAITING</p>
+        <h1>Good games.<br><span>Good company.</span></h1>
+        <p class="intro">A quiet place to play chess with your friends. Make a room, share the code, and play.</p>
+        <div class="feature-list">
+          <span><b>♙</b> Just the two of you</span>
+          <span><b>↗</b> Live moves over your local network</span>
+          <span><b>＋</b> Material score, move list &amp; more</span>
+        </div>
+      </div>
+      <div class="lobby-card">
+        <label for="player-name">YOUR NAME</label>
+        <input id="player-name" type="text" maxlength="20" placeholder="How should we call you?" autocomplete="nickname">
+        <button id="create-room" class="button button-primary"><span>♔</span> Create a room</button>
+        <div class="divider"><span>OR JOIN A FRIEND</span></div>
+        <label for="room-code">ROOM CODE</label>
+        <div class="join-row">
+          <input id="room-code" type="text" maxlength="5" placeholder="ABCDE" autocomplete="off" spellcheck="false">
+          <button id="join-room" class="button button-secondary">Join room <span>→</span></button>
+        </div>
+        <p class="form-error" id="lobby-error" role="alert"></p>
+        <p class="privacy-note">One game per room · No account needed</p>
+      </div>
+    </section>
+
+    <section class="game hidden" id="game">
+      <div class="game-heading">
+        <div>
+          <button class="back-link" id="leave-room">← Back to rooms</button>
+          <h1>Room <span class="room-code-heading" id="room-code-heading"></span></h1>
+        </div>
+        <button id="copy-invite" class="button button-secondary invite-button">Copy invite</button>
+      </div>
+      <div class="game-layout">
+        <section class="board-column" aria-label="Chess game">
+          <div class="player-bar" id="opponent-bar">
+            <span class="player-avatar" id="opponent-avatar">♟</span>
+            <span class="player-name" id="opponent-name">Waiting for a friend…</span>
+            <span class="captured-pieces" id="opponent-captures"></span>
+          </div>
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+            <div class="board-coordinates" aria-hidden="true">
+              <span class="coord-file">a</span><span class="coord-file">b</span><span class="coord-file">c</span><span class="coord-file">d</span>
+              <span class="coord-file">e</span><span class="coord-file">f</span><span class="coord-file">g</span><span class="coord-file">h</span>
+            </div>
+          </div>
+          <div class="player-bar self-bar" id="self-bar">
+            <span class="player-avatar" id="self-avatar">♙</span>
+            <span class="player-name" id="self-name"></span>
+            <span class="captured-pieces" id="self-captures"></span>
+          </div>
+        </section>
+
+        <aside class="game-sidebar">
+          <section class="status-card">
+            <p class="eyebrow">THE GAME</p>
+            <div class="turn-indicator"><i id="turn-dot"></i><span id="game-status">Waiting for a friend…</span></div>
+            <p class="status-detail" id="status-detail">Share the invite so your friend can join.</p>
+            <div class="material-score">
+              <span>Material balance</span>
+              <strong id="material-score">Even</strong>
+            </div>
+            <button class="text-button resign-button hidden" id="resign">Resign game</button>
+          </section>
+          <section class="moves-card">
+            <div class="moves-heading"><h2>Move history</h2><span id="move-count">0 moves</span></div>
+            <ol class="move-list" id="move-list"><li class="empty-moves">Your moves will show up here.</li></ol>
+          </section>
+          <p class="footer-note">Made for friends, not ratings.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="promotion-overlay hidden" id="promotion-overlay" role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+    <div class="promotion-card">
+      <p class="eyebrow">A PAWN REACHES THE END</p>
+      <h2 id="promotion-title">Promote your pawn</h2>
+      <div class="promotion-options" id="promotion-options"></div>
+    </div>
+  </div>
+  <script src="/chess.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
