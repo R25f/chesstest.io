@@ -451,16 +451,15 @@
     elements.board.classList.toggle("board-busy", value);
   }
 
-  async function copyInvite() {
-    const host = room.addresses && room.addresses.length ? room.addresses[0] : location.hostname;
-    const invite = "http://" + host + ":" + location.port + "/?room=" + encodeURIComponent(room.code);
-    try {
-      await navigator.clipboard.writeText(invite);
-      showToast("Invite link copied. Your friend can open it on the same Wi-Fi.");
-    } catch {
-      showToast("Room code: " + room.code + " — share " + invite + " with your friend.");
-    }
+ async function copyInvite() {
+  const invite = `${location.origin}/?room=${encodeURIComponent(room.code)}`;
+  try {
+    await navigator.clipboard.writeText(invite);
+    showToast("Invite link copied. Share it with your friend to join.");
+  } catch {
+    showToast("Room code: " + room.code + " — share " + invite + " with your friend.");
   }
+}
 
   async function resign() {
     if (!room || !window.confirm("Resign this game? Your friend will win.")) return;
